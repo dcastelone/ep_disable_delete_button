@@ -1,11 +1,11 @@
 # ep_disable_delete_button
 
-Disable and hide the **Delete Pad** button (`#delete-pad`) in Etherpad so that regular users cannot remove pads via the UI.  Pad deletion via the HTTP API (e.g. `deletePad` with an API key) continues to work.
+Disable and hide Etherpad's pad deletion controls, including **Delete Pad** (`#delete-pad`) and the recovery-token **Delete with token** flow, so regular users cannot remove pads via the UI. Pad deletion via the HTTP API (e.g. `deletePad` with an API key) continues to work.
 
 ## Features
 
-* Hides the delete button with CSS and disables it with JavaScript.
-* Rejects any `PAD_DELETE` messages sent from the browser, protecting against attempts to bypass the UI via the browser console.
+* Hides the delete controls with CSS and disables them with JavaScript.
+* Rejects any `PAD_DELETE` messages sent from the browser, including deletion-token messages, protecting against attempts to bypass the UI via the browser console.
 
 ## Installation
 
@@ -22,7 +22,7 @@ After installing, restart Etherpad.
 
 ## Configuration
 
-No configuration is necessary – once installed the delete button is disabled for all pads.
+No configuration is necessary - once installed the delete controls are disabled for all pads.
 
 ## Development
 
@@ -31,4 +31,4 @@ No configuration is necessary – once installed the delete button is disabled f
 
 ## License
 
-Apache 2.0 – see `LICENSE.md`. 
+Apache 2.0 - see `LICENSE.md`.

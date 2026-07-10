@@ -1,6 +1,6 @@
 {
   "name": "ep_disable_delete_button",
-  "description": "A plugin to disable and hide the Delete Pad button from Etherpad UI while still allowing server API deletions.",
+  "description": "Disable Etherpad UI pad deletion controls while still allowing server API deletions.",
   "version": "0.0.1",
   "author": {
     "name": "DCastelone"
@@ -19,4 +19,4 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix ."
   }
-} 
+}
