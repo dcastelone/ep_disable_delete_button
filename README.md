@@ -1,34 +1,36 @@
 # ep_disable_delete_button
 
-Disable and hide Etherpad's pad deletion controls, including **Delete Pad** (`#delete-pad`) and the recovery-token **Delete with token** flow, so regular users cannot remove pads via the UI. Pad deletion via the HTTP API (e.g. `deletePad` with an API key) continues to work.
+Disables browser-initiated pad deletion in Etherpad while preserving authenticated server-side deletion through Etherpad's HTTP API.
 
-## Features
+## Protection provided
 
-* Hides the delete controls with CSS and disables them with JavaScript.
-* Rejects any `PAD_DELETE` messages sent from the browser, including deletion-token messages, protecting against attempts to bypass the UI via the browser console.
+- Hides the Delete Pad interface and recovery-token deletion controls.
+- Disables the corresponding client interactions.
+- Rejects browser `PAD_DELETE` messages server-side, including recovery-token messages.
+- Leaves API-key-authenticated `deletePad` calls available for trusted application workflows.
+
+The server-side check is the security boundary; hiding the controls prevents confusing or unusable UI but is not relied upon for enforcement.
 
 ## Installation
 
-From the Etherpad root directory run:
+From the Etherpad directory:
 
-```bash
-cd etherpad-lite
+```sh
 pnpm run plugins i ep_disable_delete_button
 ```
 
-Or install via the **/admin/plugins** page.
+Restart Etherpad after installation. No configuration is required.
 
-After installing, restart Etherpad.
+## Operational notes
 
-## Configuration
-
-No configuration is necessary - once installed the delete controls are disabled for all pads.
+This plugin applies to every pad on the Etherpad instance. Confirm that administrative deletion is performed through a protected server-to-server path before enabling it in an environment that needs lifecycle cleanup.
 
 ## Development
 
-* Client-side code lives in `static/js/disable.js`.
-* Server-side hook is implemented in `server/hooks.js` using the `handleMessage` hook.
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm lint
+```
 
-## License
-
-Apache 2.0 - see `LICENSE.md`.
+Licensed under the Apache License 2.0.
